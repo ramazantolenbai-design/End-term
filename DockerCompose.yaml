@@ -1,0 +1,27 @@
+version: '3.1'
+
+services:
+  backend-service:
+    image: 'ramazan-native-backend:latest'
+    container_name: 'my-backend-container'
+    platform: linux/amd64
+    depends_on:
+      - database-service
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database-service:5432/postgres
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=12345
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_JPA_SHOW_SQL=true
+    ports:
+      - 2345:5432
+
+  database-service:
+    image: 'postgres'
+    container_name: 'my-database-container'
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=12345
+      - POSTGRES_DB=postgres
+    ports:
+      - 2345:5432
